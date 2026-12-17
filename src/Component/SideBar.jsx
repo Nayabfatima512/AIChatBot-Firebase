@@ -11,7 +11,7 @@ import {
 import { useAuth } from "@/context/AuthContext";
 import { logoutUser } from "@/firebase/auth";
 
-function SideBar({ onNewChat }) {
+function SideBar({ onNewChat, chats, onSelectChat }) {
 
   const { user } = useAuth();
 
@@ -39,6 +39,7 @@ function SideBar({ onNewChat }) {
 
       {/* New Chat Button */}
       <button
+
         onClick={onNewChat}
         className="flex items-center justify-center gap-2 bg-violet-600 hover:bg-violet-700 rounded-lg p-3 transition"
       >
@@ -52,11 +53,31 @@ function SideBar({ onNewChat }) {
         <p className="text-xs text-zinc-500 font-semibold mb-4">
           RECENT CHATS
         </p>
+        {
+          chats.length === 0 ? (
+            <div className="flex items-center gap-3 p-3 rounded-lg hover:bg-zinc-800 cursor-pointer">
+              <MessageSquare size={18} />
+              <span className="text-sm">No conversations yet</span>
+            </div>
+          ) : (
+            chats.map((chat) => (
+              <button
 
-        <div className="flex items-center gap-3 p-3 rounded-lg hover:bg-zinc-800 cursor-pointer">
-          <MessageSquare size={18} />
-          <span className="text-sm">No conversations yet</span>
-        </div>
+              onClick={()=>onSelectChat(chat.id)}
+                key={chat.id}
+                className="w-full flex items-center gap-3 p-3 rounded-lg text-sm text-zinc-300 hover:bg-zinc-800 text-left"
+              >
+                <MessageSquare size={18} />
+
+                <span className="truncate">
+                  {chat.title}
+                </span>
+              </button>
+            ))
+          )
+        }
+
+
 
       </div>
 

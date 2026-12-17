@@ -21,6 +21,7 @@ import {
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import AIReasoning from "./ai-reasoning";
 
 const EASE_OUT = [0.23, 1, 0.32, 1];
 const AT_BOTTOM = 8;
@@ -196,6 +197,7 @@ export default function AIChat({
   onStop,
   onRetry,
   onFeedback,
+  reasoningSteps: reasoningStepsProp = [],
   placeholder = "Ask anything",
   className
 }) {
@@ -320,7 +322,14 @@ export default function AIChat({
                         />
                       )
                     )}
-                    {isLast && waiting ? <Thinking /> : null}
+                    {isLast && waiting ? (
+                      <div className="flex flex-col gap-2">
+                        <AIReasoning
+                          steps={reasoningStepsProp}
+                          streaming={true}
+                        />
+                      </div>
+                    ) : null}
                     {isLast && status === "error" ? (
                       <p className="flex items-center gap-2 text-[13px] text-rose-600 dark:text-rose-400">
                         Something went wrong.
@@ -434,7 +443,14 @@ function Reply({
 }) {
   return (
     <div className="group/reply flex flex-col gap-1.5">
-      <div className="text-pretty text-[15px] text-zinc-800 leading-7 dark:text-zinc-200">
+          {/* Reasoning attached to this answer */}
+      {message.reasoningSteps?.length > 0 && (
+        <AIReasoning
+          steps={message.reasoningSteps}
+          streaming={false}
+        />
+      )}
+      <div className="text-pretty text-[15px] text-white leading-7 dark:text-zinc-200">
         <StreamedText streaming={streaming} text={message.text} />
       </div>
       <AnimatePresence initial={false}>
@@ -537,7 +553,7 @@ function Actions({
         "-ml-1.5 flex items-center gap-0.5 transition-opacity duration-150",
         // Older replies keep their row out of the way until hovered.
         !alwaysShown &&
-          "[@media(hover:hover)]:opacity-0 [@media(hover:hover)]:focus-within:opacity-100 [@media(hover:hover)]:group-hover/reply:opacity-100"
+        "[@media(hover:hover)]:opacity-0 [@media(hover:hover)]:focus-within:opacity-100 [@media(hover:hover)]:group-hover/reply:opacity-100"
       )}
     >
       <button

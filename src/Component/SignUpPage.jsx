@@ -64,11 +64,7 @@ const handleGoogleSignup = async () => {
                         <h2 className="text-2xl font-semibold text-white text-center">
                             Create an account
                         </h2>
-
-                        <p className="text-zinc-400 text-sm text-center mt-2 mb-8">
-                            Start your conversation with AI today.
-                        </p>
-                          <div className="mb-5">
+                          <div className="mb-3">
                             <label className="text-sm text-zinc-300 mb-2 block">
                                 User Name
                             </label>
@@ -82,11 +78,12 @@ const handleGoogleSignup = async () => {
                                     type="text"
                                     placeholder="Enter your UserName"
                                     className="w-full bg-transparent py-3 text-white outline-none placeholder:text-zinc-600 text-sm"
+                                    required
                                 />
                             </div>
                         </div>
                         {/* Email */}
-                        <div className="mb-5">
+                        <div className="mb-3">
                             <label className="text-sm text-zinc-300 mb-2 block">
                                 Email address
                             </label>
@@ -105,7 +102,7 @@ const handleGoogleSignup = async () => {
                         </div>
 
                         {/* Password */}
-                        <div className="mb-6">
+                        <div className="mb-3">
                             <label className="text-sm text-zinc-300 mb-2 block">
                                 Password
                             </label>
@@ -118,11 +115,11 @@ const handleGoogleSignup = async () => {
                                     onChange={(e)=>setPassword(e.target.value)}
                                     type="password"
                                     placeholder="Create a password"
-                                    className="w-full bg-transparent py-3 text-white outline-none placeholder:text-zinc-600 text-sm"
+                                    className="w-full bg-transparent py-2 text-white outline-none placeholder:text-zinc-600 text-sm"
                                 />
                             </div>
                         </div>
-                         <div className="mb-6">
+                         <div className="mb-3">
                             <label className="text-sm text-zinc-300 mb-2 block">
                                 Confirm Password 
                             </label>
@@ -135,7 +132,7 @@ const handleGoogleSignup = async () => {
                                     onChange={(e)=>setConfirmPassword(e.target.value)}
                                     type="password"
                                     placeholder="Create password"
-                                    className="w-full bg-transparent py-3 text-white outline-none placeholder:text-zinc-600 text-sm"
+                                    className="w-full bg-transparent py-2 text-white outline-none placeholder:text-zinc-600 text-sm"
                                 />
                             </div>
                         </div>
@@ -149,7 +146,7 @@ const handleGoogleSignup = async () => {
                         </button>
 
                         {/* Divider */}
-                        <div className="flex items-center gap-3 my-6">
+                        <div className="flex items-center gap-3 my-2">
                             <div className="h-px bg-zinc-700 flex-1"></div>
                             <span className="text-xs text-zinc-500">OR CONTINUE WITH</span>
                             <div className="h-px bg-zinc-700 flex-1"></div>
@@ -165,7 +162,7 @@ const handleGoogleSignup = async () => {
                         </button>
 
                         {/* Login Link */}
-                        <p className="text-center text-sm text-zinc-400 mt-7">
+                        <p className="text-center text-sm text-zinc-400 mt-3">
                             Already have an account?
                             <button onClick={()=>signIn(true)} className="text-violet-400 hover:text-violet-300 cursor-pointer ml-1">
                                 Sign In

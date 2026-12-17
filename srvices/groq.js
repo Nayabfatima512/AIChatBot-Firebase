@@ -23,3 +23,30 @@ export async function getGroqChatCompletion(message) {
 
   return chatCompletion.choices[0]?.message?.content || "";
 }
+
+
+export async function getGroqChatStream(message, onChunk) {
+  const stream = await groq.chat.completions.create({
+    messages: [
+      {
+        role: "user",
+        content: message,
+      },
+    ],
+    model: "openai/gpt-oss-20b",
+    stream: true,
+  });
+
+  let fullReply = "";
+
+  for await (const chunk of stream) {
+    const content = chunk.choices[0]?.delta?.content || "";
+
+    if (content) {
+      fullReply += content;
+      onChunk(content);
+    }
+  }
+
+  return fullReply;
+}
