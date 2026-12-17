@@ -10,32 +10,22 @@ console.log(
   Boolean(import.meta.env.VITE_API_KEY)
 );
 
-export async function getGroqChatCompletion(message) {
+export async function getGroqChatCompletion(messages) {
   const chatCompletion = await groq.chat.completions.create({
-    messages: [
-      {
-        role: "user",
-        content: message,
-      },
-    ],
+    messages: messages,
     model: "openai/gpt-oss-20b",
   });
-
   return chatCompletion.choices[0]?.message?.content || "";
 }
 
 
-export async function getGroqChatStream(message, onChunk) {
+export async function getGroqChatStream(messages, onChunk) {
   const stream = await groq.chat.completions.create({
-    messages: [
-      {
-        role: "user",
-        content: message,
-      },
-    ],
+    messages: messages,
     model: "openai/gpt-oss-20b",
     stream: true,
   });
+
 
   let fullReply = "";
 
