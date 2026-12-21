@@ -208,7 +208,7 @@ export const ChatArea = ({ currentchatId, setCurrentchatId }) => {
                 chatId,
                 reply,
                 "assistant",
-                { reasoningSteps: steps }
+                // { reasoningSteps: steps }
             );
 
             // 7. Streaming completed

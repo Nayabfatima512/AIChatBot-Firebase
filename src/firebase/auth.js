@@ -46,6 +46,7 @@ export const loginWithGoogle = async ()=>{
         const result = await signInWithPopup(auth,googleProvider);
         return result.user;
     }catch(error){
+        console.log("Firebase Google Auth Error:", error.code);
         throw error;
     }
 } 

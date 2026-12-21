@@ -46,7 +46,9 @@ const handleGoogleSignup = async () => {
     const user = await loginWithGoogle();
     console.log("Google authentication successful:", user);
   } catch (error) {
-    console.log(error.message);
+     console.log("Error code:", error.code);
+        console.log("Error message:", error.message);
+        console.log("Full error:", error);
   }
 };
 
